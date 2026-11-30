@@ -4,8 +4,9 @@
 // ❗️ [핵심 1] 변수 정의
 // (api 객체보다 '반드시' 먼저 정의되어야 합니다)
 const isLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-const LOCAL_URL = "https://server.washcall.space"; 
-const PRODUCTION_URL = "https://server.washcall.space";
+// 서버는 홈서버에서 Cloudflare Tunnel 로 공개한다(예전 주소 server.washcall.space 는 더 쓰지 않는다).
+const LOCAL_URL = "https://washcall-api.2jang.dev";
+const PRODUCTION_URL = "https://washcall-api.2jang.dev";
 const API_BASE_URL = isLocal ? LOCAL_URL : PRODUCTION_URL;
 
 console.log(`API Base URL: ${API_BASE_URL} (isLocal: ${isLocal})`);
