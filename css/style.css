@@ -353,6 +353,19 @@ body {
   display: none;
 }
 
+/* 데모 로그인 안내 — 포트폴리오 데모 주소에서만 보인다(js/auth.js 의 fillDemoLogin) */
+.demo-notice {
+  color: var(--primary-color);
+  background-color: rgba(0, 100, 255, 0.08);
+  border: 1px solid var(--primary-color);
+  border-radius: 5px;
+  padding: 10px;
+  margin-bottom: 15px;
+  text-align: center;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
 /* --- 15. 서버 연결 상태 --- */
 .status-alert {
   padding: 15px;

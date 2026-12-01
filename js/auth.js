@@ -25,8 +25,26 @@ if (token && isLogin) {
     
     if (isLogin) {
       addAuthListeners(); // 로그인 페이지일 때만 폼 리스너 추가
+      fillDemoLogin();
     }
   });
+}
+
+/**
+ * 포트폴리오 데모 주소(*.2jang.dev, *.pages.dev)에서는 데모 계정을 로그인 칸에 미리 넣고 안내 문구를 보인다.
+ * 로그인 버튼만 누르면 들어갈 수 있다. 다른 주소(로컬 개발 등)에서는 아무것도 하지 않는다.
+ */
+const DEMO_LOGIN_HOSTS = /(^|\.)2jang\.dev$|\.pages\.dev$/;
+const DEMO_ACCOUNT = { studentId: '20260001', password: 'demo1234' };
+
+function fillDemoLogin() {
+  if (!DEMO_LOGIN_HOSTS.test(window.location.hostname)) return;
+  const idInput = document.getElementById('login-id');
+  const pwInput = document.getElementById('login-pw');
+  const notice = document.getElementById('demo-login-notice');
+  if (idInput && !idInput.value) idInput.value = DEMO_ACCOUNT.studentId;
+  if (pwInput && !pwInput.value) pwInput.value = DEMO_ACCOUNT.password;
+  if (notice) notice.hidden = false;
 }
 
 /**
