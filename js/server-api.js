@@ -47,7 +47,8 @@ async function apiFetch(url, options) {
     const response = await fetch(url, options);
 
     if (response.status === 401) {
-        if (!window.location.pathname.includes('login.html')) {
+        // 로그인 화면 주소는 /login.html 또는 /login(Cloudflare Pages) 이다.
+        if (!/\/login(\.html)?$/.test(window.location.pathname)) {
             localStorage.removeItem('user_token');
             alert('세션이 만료되었거나 인증에 실패했습니다. 다시 로그인해주세요.');
             window.location.href = 'login.html';

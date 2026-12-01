@@ -62,7 +62,10 @@ self.addEventListener('notificationclick', event => {
       .then(clientList => {
         // 이미 열려있는 WashCall 탭 찾기
         for (const client of clientList) {
-          if (client.url.includes('index.html') && 'focus' in client) {
+          // 메인 화면 주소는 /index.html 또는 /(Cloudflare Pages) 이다.
+          const clientPath = new URL(client.url).pathname;
+          const isMainPage = clientPath === '/' || /\/index(\.html)?$/.test(clientPath);
+          if (isMainPage && 'focus' in client) {
             // ✅ Service Worker → 클라이언트 메시지 전송 (스크롤 요청)
             if (machineId) {
               client.postMessage({

@@ -4,8 +4,11 @@
 // --- "로그인 가드" 및 "네비게이션 바" 제어 로직 ---
 const token = localStorage.getItem('user_token');
 const currentPath = window.location.pathname;
-const isIndex = currentPath === '/' || currentPath.includes('index.html');
-const isLogin = currentPath.includes('login.html');
+// Cloudflare Pages 는 주소에서 .html 을 떼어 보낸다(/login.html → /login, /index.html → /).
+// 두 형태를 같은 화면으로 본다. 'login.html' 만 찾으면 /login 에서 로그인 화면으로 계속 다시 이동한다.
+const pageName = (currentPath.split('/').pop() || 'index').replace(/\.html$/, '');
+const isIndex = pageName === 'index';
+const isLogin = pageName === 'login';
 
 if (token && isLogin) {
   // 1. 로그인이 됐는데, 로그인 페이지에 있으면 -> 메인으로
